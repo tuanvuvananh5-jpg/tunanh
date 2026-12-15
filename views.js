@@ -133,7 +133,7 @@ export function ruleBook(m,i) {
       <li><b>Bảo toàn vốn tinh thần:</b> Dừng đúng kế hoạch khi đạt mục tiêu hoặc chạm giới hạn lỗ ngày; kỷ luật tạo lợi nhuận bền vững.</li>
     </ol>
   </div>`;
-  return html+`<div class="actions"><button data-action="settings">Cài đặt</button><div class="spacer"></div><button class="primary" data-replay-time="${a.t}">${icon('history')} Phát lại từ đây</button></div>`;
+  return html+`<div class="actions"><button data-action="settings">Cài đặt</button><a class="outline" href="huong-dan-vao-lenh.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;height:32px;padding:0 10px;border-radius:4px;text-decoration:none">Hướng dẫn vào lệnh</a><div class="spacer"></div><button class="primary" data-replay-time="${a.t}">${icon('history')} Phát lại từ đây</button></div>`;
 }
 
 export function inspectBar(m,bundle,index,pinned) {

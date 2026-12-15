@@ -80,6 +80,7 @@ export const guide=`<article>
   <div class="guide-actions"><button data-action="practice" class="primary">Thực hành trên biểu đồ</button>
     <button data-action="loadPractice" class="outline">Nạp ~7.700 nến M5 luyện tập</button>
     <a href="TunAnh.mp4" download>Tải video MP4</a>
+    <a href="huong-dan-vao-lenh.html" target="_blank" rel="noopener">Hướng dẫn vào lệnh</a>
     <a href="huong-dan.html" target="_blank" rel="noopener">Mở bản có hình</a>
     <a href="Huong-dan-TUN-LAB.pdf" download>Tải PDF</a></div>
   <p>Video hướng dẫn cách đọc và áp dụng hệ thống <b>Crazii</b> chuẩn (OP, MLP, màu nến vàng/đỏ, KSI, KCX, Diamond Line, Tam Điểm, Nhấn chìm, KTR và kỷ luật vào lệnh). TunAnh tính chỉ báo ước lượng từ dữ liệu giá nên có thể khác phần mềm Crazii gốc.</p>

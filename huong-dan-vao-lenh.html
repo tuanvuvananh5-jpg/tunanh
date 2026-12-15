@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TunAnh · Hướng dẫn vào lệnh theo tín hiệu Crazii</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;color:#172133;background:#eef2f7;font:14.5px/1.58 'Segoe UI',Inter,Arial,sans-serif}
+  main{width:min(100%,860px);margin:auto;padding-bottom:32px}
+  nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 12px 0;flex-wrap:wrap}
+  nav a,nav button{font:600 13.5px 'Segoe UI',sans-serif;background:#131722;padding:9px 15px;border:none;border-radius:6px;text-decoration:none;color:#fff;cursor:pointer}
+  nav button.sec{background:#2962ff}
+  section{background:#fff;padding:34px 42px;margin:14px auto 22px;border-radius:10px;box-shadow:0 4px 20px #0d16290d}
+  header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  header{border-bottom:1px solid #dce3ed;padding-bottom:11px;margin-bottom:18px}
+  header strong{font-size:19px;letter-spacing:-.4px;color:#131722}
+  header em{font-style:normal;color:#d98200}
+  small,footer{color:#5b6b80;font-size:12px}
+  footer{margin-top:20px;padding-top:10px;border-top:1px solid #dce3ed}
+  h1{font-size:26px;line-height:1.22;letter-spacing:-.5px;margin:8px 0 12px;color:#131722}
+  h2{font-size:17.5px;line-height:1.35;margin:20px 0 8px;color:#131722}
+  h3{font-size:15px;margin:14px 0 6px;color:#1e293b}
+  p{margin:6px 0 10px}
+  ul,ol{padding-left:20px;margin:6px 0 12px}
+  li{margin:5px 0}
+  .pill{display:inline-block;padding:2px 8px;border-radius:4px;font:700 12px Consolas,monospace;vertical-align:middle}
+  .p-buy{background:#0899811f;color:#056b5a;border:1px solid #08998144}
+  .p-sell{background:#f236451f;color:#b81d2a;border:1px solid #f2364544}
+  .p-gold{background:#fdd83544;color:#7a5800;border:1px solid #e0b40088}
+  .p-blue{background:#2962ff1f;color:#1b48c7;border:1px solid #2962ff44}
+  .box{padding:12px 15px;border-left:4px solid #2962ff;background:#f4f7ff;border-radius:0 6px 6px 0;margin:12px 0}
+  .warn{padding:12px 15px;border-left:4px solid #f23645;background:#fff4f5;border-radius:0 6px 6px 0;margin:12px 0}
+  .goldbox{padding:12px 15px;border-left:4px solid #e5a00d;background:#fff9e6;border-radius:0 6px 6px 0;margin:12px 0}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  th,td{padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
+  th{background:#131722;color:#fff;font-weight:600}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+  .card{border:1px solid #dbe3ee;border-radius:8px;padding:14px 16px;background:#fafcff}
+  .card h3{margin-top:0}
+  .svgwrap{background:#131722;border-radius:8px;padding:12px;margin:10px 0;text-align:center}
+  .svgwrap svg{max-width:100%;height:auto;display:block;margin:auto}
+  @media(max-width:650px){section{padding:20px 16px}.grid{grid-template-columns:1fr}h1{font-size:22px}}
+  @page{size:A4;margin:12mm 14mm}
+  @media print{
+    body{background:#fff;font-size:10pt;line-height:1.42;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    nav{display:none}
+    section{margin:0;padding:0;box-shadow:none;break-after:page}
+    section:last-child{break-after:auto}
+  }
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a href="./">← Mở biểu đồ TunAnh</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="huong-dan.html">Hướng dẫn tổng quan</a>
+      <button class="sec" onclick="window.print()">In / Lưu thành PDF</button>
+    </div>
+  </nav>
+
+  <!-- TRANG 1: NGUYÊN TẮC LỌC TÍN HIỆU -->
+  <section>
+    <header><strong>Tun<em>Anh</em></strong><small>01 / 03 &nbsp;·&nbsp; BỘ LỌC TRƯỚC KHI VÀO LỆNH</small></header>
+    <h1>Cách vào lệnh khi có tín hiệu trên TunAnh · Crazii</h1>
+    <p>Trên biểu đồ TunAnh, các nhãn <span class="pill p-buy">TĐ</span> <span class="pill p-buy">NC</span> <span class="pill p-buy">DL✓</span> và kim cương <span class="pill p-blue">◆</span> là điểm kích hoạt tiềm năng. Để lọc nhiễu và tăng độ chính xác theo đúng phương pháp <b>Crazii</b>, hãy kiểm tra đủ <b>4 điều kiện nền</b> trước khi bấm lệnh.</p>
+
+    <table>
+      <tr><th style="width:22%">Yếu tố kiểm tra</th><th style="width:39%">Điều kiện vào MUA (Buy)</th><th style="width:39%">Điều kiện vào BÁN (Sell)</th></tr>
+      <tr><td><b>1. Vị trí giá với OP &amp; MLP</b></td><td>Giá đóng cửa <b>nằm trên OP</b> (đường trắng nét đứt). Tốt nhất trên cả <b>MLP</b> (đường xanh lá).</td><td>Giá đóng cửa <b>nằm dưới OP</b>. Tốt nhất nằm dưới cả <b>MLP</b>.</td></tr>
+      <tr><td><b>2. Màu nến (Hyper Wave)</b></td><td>Nến <b>Vàng</b> (hoặc vừa đổi Đỏ → Vàng: <b>CCRY</b>) và <b>đã đóng nến hoàn chỉnh</b>.</td><td>Nến <b>Đỏ</b> (hoặc vừa đổi Vàng → Đỏ: <b>CCYR</b>) và <b>đã đóng nến hoàn chỉnh</b>.</td></tr>
+      <tr><td><b>3. Dòng tiền KSI &amp; tâm lý KCX</b></td><td><b>KSI màu Xanh</b> (phía trên 0) và <b>KCX trống (= 0, Bullishness)</b>.</td><td><b>KSI màu Đỏ</b> (phía trên 0) và <b>KCX xanh dương (Bearishness)</b>, <b>chưa chạm Xtreme (≤ −300)</b>.</td></tr>
+      <tr><td><b>4. Nhiễu &amp; khung giờ</b></td><td colspan="2">Không có cảnh báo <b>Zebra</b> (đổi màu liên tục), ưu tiên trong <b>Giờ vàng GTH</b> và tránh sát giờ tin mạnh (thẻ <i>Lịch kinh tế</i>).</td></tr>
+    </table>
+
+    <div class="svgwrap">
+      <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,sans-serif">
+        <rect width="760" height="190" fill="#131722" rx="6"/>
+        <!-- BUY SIDE -->
+        <text x="24" y="26" fill="#089981" font-size="13" font-weight="700">MẪU MUA CHUẨN (TRÊN OP)</text>
+        <line x1="24" y1="108" x2="355" y2="108" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="315" y="102" fill="#ffffff" font-size="11" font-weight="600">OP</text>
+        <!-- Candles Buy -->
+        <line x1="70" y1="74" x2="70" y2="104" stroke="#fdd835" stroke-width="2"/><rect x="61" y="80" width="18" height="20" fill="#fdd835"/>
+        <line x1="120" y1="62" x2="120" y2="92" stroke="#fdd835" stroke-width="2"/><rect x="111" y="68" width="18" height="20" fill="#fdd835"/>
+        <line x1="170" y1="48" x2="170" y2="80" stroke="#fdd835" stroke-width="2"/><rect x="161" y="54" width="18" height="21" fill="#fdd835"/>
+        <line x1="220" y1="34" x2="220" y2="68" stroke="#fdd835" stroke-width="2"/><rect x="211" y="40" width="18" height="22" fill="#fdd835"/>
+        <rect x="205" y="75" width="30" height="18" rx="3" fill="#103937"/><text x="220" y="88" fill="#38d7ad" font-size="11" font-weight="700" text-anchor="middle">TĐ</text>
+        <!-- KSI/KCX Buy -->
+        <line x1="24" y1="145" x2="355" y2="145" stroke="#363a45" stroke-width="1"/>
+        <text x="24" y="138" fill="#089981" font-size="10" font-weight="700">KSI XANH</text>
+        <rect x="115" y="128" width="10" height="17" fill="#00a000"/><rect x="165" y="123" width="10" height="22" fill="#00a000"/><rect x="215" y="118" width="10" height="27" fill="#00a000"/>
+        <text x="24" y="166" fill="#787b86" font-size="10" font-weight="700">KCX TRỐNG (0)</text>
+        <text x="255" y="50" fill="#d1d4dc" font-size="11">Entry: Đóng nến TĐ</text>
+        <text x="255" y="68" fill="#f23645" font-size="11">SL: Dưới đáy cụm</text>
+        <text x="255" y="86" fill="#089981" font-size="11">TP: 1R / KTR kế tiếp</text>
+
+        <line x1="380" y1="16" x2="380" y2="174" stroke="#2a2e39" stroke-width="1.5"/>
+
+        <!-- SELL SIDE -->
+        <text x="404" y="26" fill="#f23645" font-size="13" font-weight="700">MẪU BÁN CHUẨN (DƯỚI OP)</text>
+        <line x1="404" y1="45" x2="735" y2="45" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="705" y="39" fill="#ffffff" font-size="11" font-weight="600">OP</text>
+        <line x1="450" y1="50" x2="450" y2="76" stroke="#f23645" stroke-width="2"/><rect x="441" y="54" width="18" height="17" fill="#f23645"/>
+        <line x1="500" y1="62" x2="500" y2="90" stroke="#f23645" stroke-width="2"/><rect x="491" y="66" width="18" height="18" fill="#f23645"/>
+        <line x1="550" y1="74" x2="550" y2="104" stroke="#f23645" stroke-width="2"/><rect x="541" y="78" width="18" height="20" fill="#f23645"/>
+        <line x1="600" y1="86" x2="600" y2="118" stroke="#f23645" stroke-width="2"/><rect x="591" y="90" width="18" height="22" fill="#f23645"/>
+        <rect x="585" y="58" width="30" height="18" rx="3" fill="#48212d"/><text x="600" y="71" fill="#ff7281" font-size="11" font-weight="700" text-anchor="middle">TĐ</text>
+        <line x1="404" y1="145" x2="735" y2="145" stroke="#363a45" stroke-width="1"/>
+        <text x="404" y="138" fill="#f23645" font-size="10" font-weight="700">KSI ĐỎ</text>
+        <rect x="495" y="128" width="10" height="17" fill="#ff0000"/><rect x="545" y="123" width="10" height="22" fill="#ff0000"/><rect x="595" y="118" width="10" height="27" fill="#ff0000"/>
+        <text x="404" y="166" fill="#2962ff" font-size="10" font-weight="700">KCX XANH DƯƠNG (&gt; −300)</text>
+        <rect x="495" y="145" width="10" height="14" fill="#1e90ff"/><rect x="545" y="145" width="10" height="18" fill="#1e90ff"/><rect x="595" y="145" width="10" height="22" fill="#1e90ff"/>
+        <text x="635" y="72" fill="#d1d4dc" font-size="11">Entry: Đóng nến TĐ</text>
+        <text x="635" y="90" fill="#f23645" font-size="11">SL: Trên đỉnh cụm</text>
+        <text x="635" y="108" fill="#089981" font-size="11">TP: 1R / KTR kế tiếp</text>
+      </svg>
+    </div>
+
+    <div class="warn"><b>Cảnh báo quan trọng:</b> Không vào lệnh khi cây nến tín hiệu <b>chưa đóng cửa</b> (nến đang chạy có thể đổi màu hoặc rút râu). Không bán đuổi nếu KCX đã xuất hiện phần màu <b>Xanh lá (Xtreme ≤ −300)</b>, và tuyệt đối không đánh ngược OP khi mới tập.</div>
+    <footer><span>TunAnh · Crazii</span><span>01 / 03</span></footer>
+  </section>
+
+  <!-- TRANG 2: CHI TIẾT TỪNG LOẠI TÍN HIỆU -->
+  <section>
+    <header><strong>Tun<em>Anh</em></strong><small>02 / 03 &nbsp;·&nbsp; CÁCH VÀO LỆNH TỪNG TÍN HIỆU</small></header>
+    <h1>Điểm vào (Entry), Dừng lỗ (SL) &amp; Chốt lời (TP) cho từng tín hiệu</h1>
+
+    <div class="card">
+      <h3>1. Tín hiệu <span class="pill p-buy">TĐ</span> — Tam Điểm Hội Tụ (Thuận xu hướng mạnh nhất)</h3>
+      <ul>
+        <li><b>Khi nào xuất hiện:</b> Có đủ <b>3 hoặc 4 nến cùng màu</b> liên tiếp đóng cùng phía OP, kèm <b>3 cột KSI liên tiếp cùng chiều</b> và <b>3 cột KCX đạt chuẩn</b> (trống nếu Mua; xanh dương chưa Xtreme nếu Bán). Nhãn <code>TĐ</code> chỉ đánh dấu ở cây đầu tiên đạt đủ chuỗi.</li>
+        <li><b>Entry:</b> Vào ngay tại <b>giá đóng cửa</b> của cây nến có nhãn <code>TĐ</code> (hoặc kiểm tra lại ở thẻ <i>Crazii → Bảng kiểm nến</i>).</li>
+        <li><b>SL:</b> Đặt ở <b>đáy thấp nhất</b> (Mua) hoặc <b>đỉnh cao nhất</b> (Bán) của cụm 3–4 nến vừa tạo Tam Điểm.</li>
+        <li><b>TP:</b> Chốt từng phần tại <b>1R</b> (bằng khoảng cách rủi ro SL) hoặc tại mức <b>KTR (+1, +2, +3 / −1, −2, −3)</b>, <b>Pivot</b>, <b>KCB</b> gần nhất.</li>
+      </ul>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>2. Tín hiệu <span class="pill p-gold">NC</span> — Nhấn chìm M5 (Đón sóng tiếp diễn)</h3>
+        <ul>
+          <li><b>Khung áp dụng:</b> Chỉ quét trên khung <b>5m</b>.</li>
+          <li><b>Điều kiện:</b> Sau <b>2–3 nến hồi trái màu</b>, xuất hiện nến đổi màu (CCRY/CCYR) <b>đúng phía OP</b>, thân mới bao trọn và lớn hơn thân trước, <b>hai râu đều ngắn hơn thân</b>.</li>
+          <li><b>Entry:</b> Giá đóng nến có nhãn <code>NC</code> (ưu tiên KSI đã đổi sang cùng màu).</li>
+          <li><b>SL:</b> Ngay dưới đáy nến <code>NC</code> (Mua) hoặc trên đỉnh nến <code>NC</code> (Bán).</li>
+          <li><b>TP:</b> <code>1R – 2R</code> hoặc các mức <b>KTR / KCB</b> kế tiếp.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>3. Tín hiệu <span class="pill p-blue">DL✓</span> — Xác nhận Kim cương Major</h3>
+        <ul>
+          <li><b>Kim cương <span class="pill p-blue">◆</span>:</b> Báo đảo chiều mạnh của Hyper Wave và kẻ đường ngang <b>Diamond Line (DL)</b> tại giá đóng.</li>
+          <li><b>Xác nhận <span class="pill p-blue">DL✓</span>:</b> Cây nến kế tiếp giữ được DL (Mua: đáy <code>≥ DL</code> và đóng <code>&gt; DL</code>; Bán: đỉnh <code>≤ DL</code> và đóng <code>&lt; DL</code>) với 2 râu ngắn hơn thân.</li>
+          <li><b>Entry:</b> Giá đóng nến <code>DL✓</code> khi giá đồng thuận phía OP và KSI.</li>
+          <li><b>SL / TP:</b> SL đặt ngay phía bên kia đường <b>DL</b> (hoặc đáy/đỉnh nến kim cương); TP tại <b>MLP / KTR / KCB</b>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>4. Chỉ báo bổ trợ: TUN Supertrend V2 (<code>BUY</code> / <code>SELL</code>)</h3>
+      <p>Nếu bật <b>TUN Supertrend V2</b> trong mục <i>Chỉ báo</i>, biểu đồ vẽ sẵn đường <b>Entry</b>, <b>SL (2.5 × ATR)</b>, <b>TP1 (0.75R)</b>, <b>TP2 (1.5R)</b> và <b>TP3 (2.1R)</b>. Cách dùng an toàn nhất là chỉ nhận tín hiệu <code>BUY</code>/<code>SELL</code> khi nó <b>trùng hướng với OP và KSI</b>.</p>
+    </div>
+
+    <footer><span>TunAnh · Crazii</span><span>02 / 03</span></footer>
+  </section>
+
+  <!-- TRANG 3: QUY TRÌNH 5 BƯỚC & QUẢN TRỊ VỐN -->
+  <section>
+    <header><strong>Tun<em>Anh</em></strong><small>03 / 03 &nbsp;·&nbsp; QUY TRÌNH THỰC CHIẾN &amp; TẬP LUYỆN</small></header>
+    <h1>Quy trình 5 bước vào lệnh &amp; luyện tập bằng Phát lại</h1>
+
+    <ol>
+      <li><b>Bước 1 — Đọc khung lớn:</b> Mở <b>1h</b> và <b>15m</b> (hoặc tab <b>Đa khung</b>) để xem hướng chính so với <b>OP</b> và <b>MLP</b>. Không đánh ngược xu hướng khung lớn khi chưa có xác nhận rõ.</li>
+      <li><b>Bước 2 — Chờ tín hiệu ở 5m:</b> Theo dõi màu nến vàng/đỏ và chờ đóng nến xuất hiện <span class="pill p-buy">TĐ</span>, <span class="pill p-gold">NC</span> hoặc <span class="pill p-blue">DL✓</span>. Bấm nút <b>Crazii</b> trên thanh trên cùng để kiểm tra đủ các dấu tích xanh trong <i>Bảng kiểm nến</i>.</li>
+      <li><b>Bước 3 — Kiểm tra tin &amp; biên độ:</b> Mở <b>Lịch kinh tế</b> xem có tin đỏ sắp ra trong 15–30 phút tới không. Xem thẻ <b>Phân tích</b> xem giá đã đi quá xa OP (ví dụ vượt <code>KTR ±3</code>) hay đang bị <b>Zebra</b> không.</li>
+      <li><b>Bước 4 — Tính Lot chuẩn trước khi bấm lệnh:</b> Vẽ <b>Vị thế mua/bán</b> (nút hình tâm ngắm bên trái) đặt Entry – SL – TP, rồi bấm biểu tượng <b>Máy tính</b> để tính số Lot đúng với rủi ro cho phép (khuyến nghị tối đa <b>1% – 2% tài khoản</b> mỗi lệnh).</li>
+      <li><b>Bước 5 — Quản lý lệnh sau khi vào:</b> Khi giá chạy được <b>1R</b> hoặc chạm <b>KTR tiếp theo / TP1</b>, cân nhắc chốt 50% khối lượng và dời SL về hòa vốn (Entry). <b>Tuyệt đối không dời SL ra xa hơn và không nhồi lệnh khi đang lỗ.</b></li>
+    </ol>
+
+    <div class="goldbox">
+      <h3>Cách tự luyện tập trên TunAnh để quen mắt bắt tín hiệu</h3>
+      <ol style="margin-bottom:0">
+        <li>Trên thanh công cụ, bấm <b>Phát lại</b> → ở ô <b>Độ dài…</b> chọn <b>Nạp lịch sử XAUUSD dài (~7.700 nến)</b> hoặc bấm <b>Cắt nến</b> để chọn một ngày bất kỳ.</li>
+        <li>Nhấn nút <b>Màu nến</b> ngay trên thanh phát lại nếu muốn đổi màu nến Vàng/Đỏ Crazii hoặc Xanh/Đỏ quen mắt.</li>
+        <li>Chỉnh tốc độ <code>2x – 10x</code> hoặc dùng phím mũi tên <code>→</code> đi từng nến. Khi thấy đủ điều kiện <b>OP + KSI + KCX + TĐ/NC/DL✓</b>, bấm nút <b>Mua</b> hoặc <b>Bán</b> trên thanh phát lại để vào lệnh thử, sau đó bấm <b>Chốt</b> khi chạm TP/SL để xem tỷ lệ thắng (Win/Loss) của riêng bạn.</li>
+      </ol>
+    </div>
+
+    <p style="margin-top:14px;color:#5b6b80;font-size:12.5px"><i>Lưu ý: Các chỉ báo Crazii trên TunAnh được ước tính từ dữ liệu giá và khối lượng tick (có thể sai khác so với phần mềm Crazii gốc). Hãy luyện tập nhuần nhuyễn trên dữ liệu phát lại và tài khoản demo trước khi giao dịch thật.</i></p>
+    <footer><span>TunAnh · Crazii</span><span>03 / 03</span></footer>
+  </section>
+</main>
+</body>
+</html>
