@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Tuan Anh">
+  <defs><linearGradient id="gold" x2="0.45" y2="1"><stop stop-color="#fff1b8"/><stop offset=".53" stop-color="#ffc75c"/><stop offset="1" stop-color="#e28b25"/></linearGradient></defs>
+  <g fill="url(#gold)">
+    <path d="M26 6 42 17 53 2 65 17 82 6 75 24H32Z"/>
+    <path d="M10 30H65L57 43H41L22 90H6L25 43H3Z"/>
+    <path fill-rule="evenodd" d="M29 90 69 30H80L97 90H81L78 78H55L48 90ZM63 65H75L72 50Z"/>
+  </g>
+</svg>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10141c">
+  <title>TunAnh · Phân tích Crazii</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="logo" title="Tuan Anh"><img src="mark.svg" width="36" height="36" alt=""><span>Tun<span>Anh</span></span></div>
+    <nav>
+      <button class="active" data-action="home" data-icon="chart-candlestick" title="Biểu đồ"><span>Biểu đồ</span></button>
+      <button data-action="crazii" data-icon="diamond" title="Bộ quy tắc Crazii"><span>Crazii</span></button>
+      <button data-action="signals" data-icon="activity" title="Tín hiệu"><span>Tín hiệu</span></button>
+      <button data-action="calendar" data-icon="calendar-days" title="Lịch kinh tế"><span>Lịch kinh tế</span></button>
+      <button data-action="guide" data-icon="book-open" title="Hướng dẫn"><span>Hướng dẫn</span></button>
+    </nav>
+    <div class="spacer"></div>
+    <button id="source" data-action="source"><i class="dot"></i><span>Đang kết nối</span></button>
+    <button class="square" id="refresh" data-action="refresh" data-icon="refresh-cw" title="Làm mới dữ liệu"></button>
+    <div class="divider"></div>
+    <button class="square" id="notifications" data-action="alerts" data-icon="bell" title="Cảnh báo giá"></button>
+    <button class="outline" data-action="data" data-icon="database" title="Nhập và xuất dữ liệu CSV"><span>Dữ liệu</span></button>
+  </header>
+  <main>
+    <section id="workspace">
+      <div class="toolbar">
+        <button id="instrument" data-action="symbols" title="Chọn mã thị trường (/) "></button>
+        <button class="square" id="favorite" title="Thêm hoặc bỏ theo dõi" data-action="star" data-icon="star"></button>
+        <div class="divider"></div>
+        <div id="frames"></div>
+        <div class="divider"></div>
+        <button data-action="settings" data-icon="sliders-horizontal" title="Cài đặt chỉ báo (I)"><span>Chỉ báo</span></button>
+        <button data-action="candleMenu" data-icon="swatch-book" title="Chỉnh màu nến (C)"><span>Màu nến</span></button>
+        <button class="square" data-action="hideStudies" id="eye" title="Ẩn tất cả chỉ báo"></button>
+        <button data-action="replay" data-icon="history" title="Phát lại nến"><span>Phát lại</span></button>
+        <div class="spacer"></div>
+        <button class="square" data-action="photo" data-icon="camera" title="Tải ảnh biểu đồ"></button>
+        <button class="square" data-action="expand" data-icon="maximize" title="Phóng to biểu đồ (F)"></button>
+        <button class="square" data-action="panel" data-icon="panel-right-close" title="Bảng theo dõi và phân tích"></button>
+      </div>
+      <div id="playbar" hidden>
+        <button class="square" data-action="back" data-icon="skip-back" title="Nến trước"></button>
+        <button class="square active" data-action="play" data-icon="play" title="Phát / tạm dừng"></button>
+        <button class="square" data-action="next" data-icon="skip-forward" title="Nến sau"></button>
+        <select id="speed" aria-label="Tốc độ phát"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="5">5x</option><option value="10">10x</option><option value="20">20x</option></select>
+        <select id="replay-range" aria-label="Độ dài phát lại" title="Chọn điểm bắt đầu hoặc độ dài phát lại">
+          <option value="">Độ dài…</option>
+          <option value="70">70 nến</option>
+          <option value="150">150 nến</option>
+          <option value="300">300 nến</option>
+          <option value="500">500 nến</option>
+          <option value="1000">1.000 nến</option>
+          <option value="2500">2.500 nến</option>
+          <option value="all">Từ đầu dữ liệu</option>
+          <option value="pick">Chọn nến trên biểu đồ…</option>
+          <option value="practice6000">Lịch sử XAUUSD dài (6.000 nến)</option>
+        </select>
+        <input id="seek" type="range" min="1" aria-label="Vị trí phát lại">
+        <span id="playcount"></span>
+        <span id="playtime"></span>
+        <button data-action="candleMenu" data-icon="swatch-book" title="Chỉnh màu nến khi phát lại"><span>Màu nến</span></button>
+        <div class="replay-sim">
+          <button class="sim-buy" data-action="simBuy" title="Vào lệnh Mua thử tại nến hiện tại">Mua</button>
+          <button class="sim-sell" data-action="simSell" title="Vào lệnh Bán thử tại nến hiện tại">Bán</button>
+          <button id="sim-close" data-action="simClose" hidden title="Đóng lệnh thử">Chốt</button>
+          <span id="sim-stats"></span>
+        </div>
+        <button data-action="end" data-icon="x" title="Thoát phát lại">Thoát</button>
+      </div>
+      <div id="lesson" hidden>
+        <span id="exercise"></span>
+        <button data-action="lessonNext">Tiếp theo</button>
+        <button class="square" data-action="lessonClose" data-icon="x" title="Dừng hướng dẫn"></button>
+      </div>
+      <div class="stage">
+        <div class="tools">
+          <button class="square active" data-tool="pointer" data-icon="crosshair" title="Con trỏ (Esc)"></button>
+          <button class="square" data-action="drawingMenu" data-icon="pen-line" title="Tất cả công cụ vẽ (D)"></button>
+          <button class="square" data-tool="trend" data-icon="trending-up" title="Đường xu hướng · chọn 2 điểm"></button>
+          <button class="square" data-tool="line" data-icon="move-horizontal" title="Đường ngang · chọn mức giá"></button>
+          <button class="square" data-tool="horizontal" data-icon="arrow-right" title="Tia ngang từ một nến"></button>
+          <button class="square" data-tool="fib" data-icon="align-left" title="Fibonacci thoái lui"></button>
+          <button class="square" data-tool="channel" data-icon="combine" title="Kênh song song"></button>
+          <button class="square" data-tool="box" data-icon="square-dashed" title="Vùng giá · chọn 2 góc"></button>
+          <button class="square" data-tool="note" data-icon="type" title="Ghi chú lên biểu đồ"></button>
+          <button class="square" data-action="position" data-icon="target" title="Vẽ vị thế mua hoặc bán"></button>
+          <button class="square" data-tool="measure" data-icon="ruler" title="Đo biến động · chọn 2 điểm"></button>
+          <div class="rule"></div>
+          <button class="square" data-action="magnet" data-icon="magnet" title="Hút vào giá OHLC (M)"></button>
+          <button class="square" data-action="layers" data-icon="layers" title="Quản lý hình vẽ"></button>
+          <button class="square" data-action="undo" data-icon="undo-2" title="Hoàn tác nét vẽ"></button>
+          <button class="square" data-action="redo" data-icon="redo-2" title="Làm lại nét vẽ"></button>
+          <div class="rule"></div>
+          <button class="square" data-action="in" data-icon="zoom-in" title="Phóng to (+)"></button>
+          <button class="square" data-action="out" data-icon="zoom-out" title="Thu nhỏ (−)"></button>
+          <button class="square" data-action="reset" data-icon="locate" title="Về nến mới nhất (Home)"></button>
+          <div class="spacer"></div>
+          <button class="square" data-action="guide" data-icon="circle-help" title="Cách đọc biểu đồ"></button>
+        </div>
+        <div class="chart-scroll"><div id="chart">
+          <canvas aria-label="Biểu đồ giá, tín hiệu đảo chiều và các cột KSI, KCX"></canvas>
+          <div id="legend"></div>
+          <div id="drawbar" hidden></div>
+          <div id="quick" hidden></div>
+          <div id="candle-pop" hidden></div>
+          <div id="draw-hint" hidden></div>
+          <button id="latest" data-action="reset" data-icon="chevrons-right" title="Về nến mới nhất" hidden></button>
+          <div id="cover" role="status">Đang tải dữ liệu…</div>
+        </div></div>
+      </div>
+      <footer>
+        <span id="feed"></span>
+        <button id="live" data-action="live" hidden data-icon="radio">Về giá thị trường</button>
+        <div class="spacer"></div>
+        <button data-action="guide" id="method" data-icon="info">Chỉ báo ước tính</button>
+        <span id="time"></span>
+      </footer>
+    </section>
+    <aside>
+      <div class="watch-head"><strong>Danh sách theo dõi</strong><div class="spacer"></div>
+        <button class="square" data-action="symbols" data-icon="plus" title="Thêm mã vào danh sách"></button>
+        <button class="square" id="close-panel" data-action="panel" data-icon="x" title="Đóng bảng"></button>
+      </div>
+      <div class="market-row headings"><span>Mã</span><span>Giá</span><span>% ngày</span></div>
+      <div id="watch"></div>
+      <div class="tabs" id="analysis-tabs">
+        <button class="active" data-tab="analysis">Phân tích</button>
+        <button data-tab="levels">Mức giá</button>
+        <button data-tab="multi">Đa khung</button>
+        <button data-tab="inspect">Soi nến</button>
+      </div>
+      <div id="analysis"></div>
+    </aside>
+    <div id="shade" data-action="panel"></div>
+  </main>
+  <dialog aria-labelledby="heading">
+    <div class="modal-head"><h2 id="heading"></h2><button class="square" data-action="close" data-icon="x" title="Đóng (Esc)"></button></div>
+    <div id="body"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
