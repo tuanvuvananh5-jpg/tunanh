@@ -48,17 +48,18 @@
         <button class="square active" data-action="play" data-icon="play" title="Phát / tạm dừng"></button>
         <button class="square" data-action="next" data-icon="skip-forward" title="Nến sau"></button>
         <select id="speed" aria-label="Tốc độ phát"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="5">5x</option><option value="10">10x</option><option value="20">20x</option></select>
+        <button data-action="pickReplay" data-icon="scan-line" title="Nhấp trực tiếp vào một nến trên biểu đồ để phát lại từ đó"><span>Cắt nến</span></button>
         <select id="replay-range" aria-label="Độ dài phát lại" title="Chọn điểm bắt đầu hoặc độ dài phát lại">
           <option value="">Độ dài…</option>
-          <option value="70">70 nến</option>
-          <option value="150">150 nến</option>
+          <option value="100">100 nến</option>
           <option value="300">300 nến</option>
           <option value="500">500 nến</option>
           <option value="1000">1.000 nến</option>
           <option value="2500">2.500 nến</option>
+          <option value="5000">5.000 nến</option>
           <option value="all">Từ đầu dữ liệu</option>
-          <option value="pick">Chọn nến trên biểu đồ…</option>
-          <option value="practice6000">Lịch sử XAUUSD dài (6.000 nến)</option>
+          <option value="custom">Nhập số nến…</option>
+          <option value="practice6000">Nạp lịch sử XAUUSD dài (~7.700 nến)</option>
         </select>
         <input id="seek" type="range" min="1" aria-label="Vị trí phát lại">
         <span id="playcount"></span>

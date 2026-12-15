@@ -4,9 +4,8 @@ import {Drawings} from './drawings.js';
 import {colors,overlays,windows} from './studies.js';
 import {paintPine,plotRange,plotValue} from './pine.js';
 
-const bg='#090d13', grid='#1b222d', muted='#8793a5', ink='#e1e8f2';
+const bg='#131722', grid='#1d2230', axisLine='#2a2e39', muted='#787b86', ink='#d1d4dc';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const snap=v=>Math.round(v)+0.5;
 function interval(range,count) {
   const step=range/count, base=10**Math.floor(Math.log10(step));
   return base*([1,2,2.5,5,10].find(x=>x*base>=step)??10);
@@ -21,6 +20,7 @@ export class Chart {
     this.drawing=new Drawings(this,ui);
     this.onInspect=onInspect;
     this.pickReplay=null;
+    this.dpr=window.devicePixelRatio||1;
     this.reset();
     new ResizeObserver(()=>this.render()).observe(el);
     document.fonts.ready.then(()=>this.render());
@@ -129,10 +129,20 @@ export class Chart {
     this.canvas.toBlob(b=>{if (b) download(b,`TunAnh-${symbol}-${tf}.png`);});
     this.request();
   }
+  snap(v,width=1) {
+    const d=this.dpr||1;
+    return (Math.round(v*d)+(Math.round(width*d)%2?0.5:0))/d;
+  }
+  px(v) {
+    const d=this.dpr||1;
+    return Math.round(v*d)/d;
+  }
   line(x1,y1,x2,y2,color,width=1,dash=[]) {
     const g=this.ctx;
     g.strokeStyle=color; g.lineWidth=width; g.setLineDash(dash);
-    g.beginPath(); g.moveTo(snap(x1),snap(y1)); g.lineTo(snap(x2),snap(y2)); g.stroke();
+    const sx1=x1===x2?this.snap(x1,width):x1, sx2=x1===x2?sx1:x2;
+    const sy1=y1===y2?this.snap(y1,width):y1, sy2=y1===y2?sy1:y2;
+    g.beginPath(); g.moveTo(sx1,sy1); g.lineTo(sx2,sy2); g.stroke();
     g.setLineDash([]);
   }
   text(str,x,y,color=muted,align='left',size=11,weight=450) {
@@ -144,10 +154,11 @@ export class Chart {
     const g=this.ctx;
     g.font=`600 ${size}px Inter, sans-serif`;
     const width=Math.ceil(g.measureText(str).width)+12;
-    const left=align==='right'?x-width:align==='center'?x-width/2:x;
+    const left=this.px(align==='right'?x-width:align==='center'?x-width/2:x);
+    const top=this.px(y-9);
     g.fillStyle=fill;
-    g.beginPath(); g.roundRect(left,y-9,width,18,3); g.fill();
-    this.text(str,left+width/2,y+0.5,color,'center',size,600);
+    g.beginPath(); g.roundRect(left,top,width,18,2); g.fill();
+    this.text(str,left+width/2,top+9.5,color,'center',size,600);
   }
   render() {
     const pine=this.model?.pine?.filter(s=>s.plots.length)??[],custom=pine.filter(s=>s.overlay),extra=pine.filter(s=>!s.overlay);
@@ -156,7 +167,7 @@ export class Chart {
     this.el.style.minHeight=minHeight+'px';
     const g=this.ctx, w=this.el.clientWidth, h=this.el.clientHeight;
     if (!w || !h) return;
-    const dpr=window.devicePixelRatio||1;
+    const dpr=this.dpr=window.devicePixelRatio||1;
     if (this.canvas.width!==Math.round(w*dpr) || this.canvas.height!==Math.round(h*dpr)) {
       this.canvas.width=Math.round(w*dpr); this.canvas.height=Math.round(h*dpr);
     }
@@ -202,19 +213,22 @@ export class Chart {
     for (let n=0;n<100;n++) {
       const v=(Math.ceil(min/tick)+n)*tick;
       if (v>max) break;
-      if (cfg.grid) this.line(0,y(v),right,y(v),grid);
-      this.text(price(v),w-9,y(v),muted,'right',small?10:11);
+      const vy=y(v);
+      if (cfg.grid) this.line(0,vy,right,vy,grid);
+      this.line(right,vy,right+4,vy,axisLine);
+      this.text(price(v),w-9,vy,muted,'right',small?10:11);
     }
     const inc=Math.ceil((small?70:93)/step);
     for (let i=Math.ceil(first/inc)*inc;i<=stop;i+=inc) {
-      const time=bars[i][0];
-      if (x(i)>right-15 || x(i)<16) continue;
-      if (cfg.grid) this.line(x(i),0,x(i),chartEnd,grid);
+      const time=bars[i][0], vx=x(i);
+      if (vx>right-15 || vx<16) continue;
+      if (cfg.grid) this.line(vx,0,vx,chartEnd,grid);
+      this.line(vx,chartEnd,vx,chartEnd+4,axisLine);
       const newDay=i>0 && dateLabel(time,cfg.zone)!==dateLabel(bars[Math.max(0,i-inc)][0],cfg.zone);
       const label=tf==='1d'||newDay ? dateLabel(time,cfg.zone,tf==='1d') : clock(time,cfg.zone);
-      this.text(label,x(i),h-14,newDay?ink:muted,'center',11);
+      this.text(label,vx,h-14,newDay?ink:muted,'center',11);
     }
-    this.line(right,0,right,chartEnd,'#242d3a'); this.line(0,chartEnd,w,chartEnd,'#242d3a');
+    this.line(right,0,right,chartEnd,axisLine); this.line(0,chartEnd,w,chartEnd,axisLine);
     const at=this.hover?clamp(index(this.hover.x),0,last):last;
     const bar=bars[at], a=osc[at];
     const color=b=>b[4]>=b[1]?(cfg.stdBull||'#26cfac'):(cfg.stdBear||'#fa5c6b');
@@ -294,14 +308,21 @@ export class Chart {
         trade.targets.forEach((v,j)=>level('TP'+(j+1)+(trade.hit>j?' ✓':''),v,trade.t,'#20cf9a'));
       }
     }
-    const bw=Math.max(1,Math.floor(step*0.69)), badges=[];
+    const ww=Math.max(1,Math.round(dpr));
+    let cw=Math.max(1,Math.round(step*0.72*dpr));
+    if (cw>=3 && (cw-ww)%2!==0) cw--;
+    const badges=[];
     const barColors=custom.flatMap(s=>s.plots.filter(p=>p.style==='barcolor'));
     for (let i=first;i<=stop;i++) {
       const b=bars[i], o=osc[i], px=x(i);
+      const cx=Math.round(px*dpr);
       const col=barColors.findLast(p=>p.values[i] && p.colors[i])?.colors[i]??(cfg.colored ? (o.side>0?cfg.bull:cfg.bear) : color(b));
-      this.line(px,y(b[2]),px,y(b[3]),col);
       g.fillStyle=col;
-      g.fillRect(Math.round(px-bw/2+0.5),Math.min(y(b[1]),y(b[4])),bw,Math.max(1,Math.abs(y(b[1])-y(b[4]))));
+      const yHi=this.px(y(b[2])), yLo=this.px(y(b[3]));
+      g.fillRect((cx-Math.floor(ww/2))/dpr,yHi,ww/dpr,Math.max(1/dpr,yLo-yHi));
+      const yO=this.px(y(b[1])), yC=this.px(y(b[4]));
+      const bodyTop=Math.min(yO,yC), bodyBot=Math.max(yO,yC);
+      g.fillRect((cx-Math.floor(cw/2))/dpr,bodyTop,cw/dpr,Math.max(1/dpr,bodyBot-bodyTop));
       const mark=cfg.major&&o.major || cfg.minor&&o.minor;
       if (mark) {
         const pos=mark>0?y(b[3])+12:y(b[2])-12;
@@ -358,7 +379,17 @@ export class Chart {
       this.tag(mark.label,right-4,next,'#111821f2',mark.col,'right',10);
     }
     g.restore();
-    if (stop===last && py>=top && py<=bottom) this.tag(price(current[4]),right+(w-right)/2,py,latestColor,bg,'center',small?10:11);
+    if (stop===last && py>=top && py<=bottom) {
+      const scaleMid=right+(w-right)/2;
+      this.tag(price(current[4]),scaleMid,py,latestColor,bg,'center',small?10:11);
+      if (!m.replay && m.lastOpen && tf!=='1d') {
+        const rem=Math.max(0,current[0]+periods[tf]-Math.floor(Date.now()/1000));
+        const mm=String(Math.floor(rem/60)).padStart(2,'0'), ss=String(rem%60).padStart(2,'0');
+        const hh=rem>=3600?String(Math.floor(rem/3600)).padStart(2,'0')+':':'';
+        const remText=rem>=3600?`${hh}${String(Math.floor((rem%3600)/60)).padStart(2,'0')}:${ss}`:`${mm}:${ss}`;
+        this.tag(remText,scaleMid,py+17,'#2a2e39',ink,'center',10);
+      }
+    }
     let paneTop=bottom;
     for (const key of panes) {
       const end=paneTop+unit*(key==='flow'?1.5:1);
@@ -372,13 +403,13 @@ export class Chart {
       const cx=x(index(this.hover.x)), cy=this.hover.y;
       if (this.pickReplay) {
         this.line(cx,0,cx,chartEnd,'#ffca59cc',1.5,[5,4]);
-        this.tag('Phát lại từ đây',clamp(cx,62,right-62),top+14,'#ffca59','#11151e','center',10);
+        this.tag('Phát lại từ đây',clamp(cx,62,right-62),top+14,'#ffca59','#131722','center',10);
       } else {
-        this.line(cx,0,cx,chartEnd,'#9eabc388',1,[4,4]);
-        this.line(0,cy,right,cy,'#9eabc388',1,[4,4]);
+        this.line(cx,0,cx,chartEnd,'#787b8688',1,[4,4]);
+        this.line(0,cy,right,cy,'#787b8688',1,[4,4]);
       }
-      this.tag(`${dateLabel(selected.t,cfg.zone,true)}  ${clock(selected.t,cfg.zone)}`,clamp(cx,62,w-62),h-14,'#354156',ink,'center',10);
-      if (cy<bottom && !this.pickReplay) this.tag(price(this.value(cy)),right+(w-right)/2,cy,'#354156',ink,'center',small?10:11);
+      this.tag(`${dateLabel(selected.t,cfg.zone,true)}  ${clock(selected.t,cfg.zone)}`,clamp(cx,62,w-62),h-14,'#363a45',ink,'center',10);
+      if (cy<bottom && !this.pickReplay) this.tag(price(this.value(cy)),right+(w-right)/2,cy,'#363a45',ink,'center',small?10:11);
     }
   }
   customPane(entry,at,first,stop,top,end) {
@@ -451,26 +482,27 @@ export class Chart {
       g.fillStyle='#ab76ee13'; g.fillRect(0,y(70),right,y(30)-y(70));
       this.curve(key,y,first,stop);
     } else {
-      const width=Math.max(1,Math.floor(this.step*.65));
+      const cw=Math.max(1,Math.round(this.step*.65*this.dpr));
+      const dpr=this.dpr, y0=this.px(y(0));
       for (let i=first;i<=stop;i++) {
-        const v=ta[i].hist;
+        const v=ta[i].hist, y1=this.px(y(v)), cx=Math.round(this.x(i)*dpr);
         g.fillStyle=v>=0?'#20bc96ad':'#e95769bf';
-        g.fillRect(Math.round(this.x(i)-width/2),y(0),width,y(v)-y(0));
+        g.fillRect((cx-Math.floor(cw/2))/dpr,Math.min(y0,y1),cw/dpr,Math.max(1/dpr,Math.abs(y1-y0)));
       }
       this.curve('macd',y,first,stop); this.curve('signal',y,first,stop);
     }
     g.restore();
   }
   histogram(m,a,x,first,stop,right,top,end) {
-    const {cfg,osc}=m, g=this.ctx;
+    const {cfg,osc}=m, g=this.ctx, dpr=this.dpr;
     if (end-top<25) return;
     let max=cfg.ksi?4:0;
     if (cfg.ksi && !cfg.cap) for (let i=first;i<=stop;i++) max=Math.max(max,osc[i].ksi??0);
     const pad=end-top<100?20:28;
     const unit=Math.max(1,end-top-pad-7)/(max+(cfg.kcx?4:0));
     const zero=top+pad+max*unit;
-    this.line(0,top,this.el.clientWidth,top,'#303a49');
-    this.line(0,zero,right,zero,'#414b5c');
+    this.line(0,top,this.el.clientWidth,top,axisLine);
+    this.line(0,zero,right,zero,'#363a45');
     const flowColor=a.flow>0?'#32d89c':a.flow<0?'#ff6471':muted;
     if (cfg.ksi) {
       this.text('KSI',12,top+15,ink,'left',12,650);
@@ -494,8 +526,11 @@ export class Chart {
     this.text('0',right+12,zero);
     g.save(); g.beginPath(); g.rect(0,top,right,end-top); g.clip();
     const col=(px,height,width,color)=>{
-      const b=Math.max(1,Math.min(width,Math.floor(this.step*0.74)));
-      g.fillStyle=color; g.fillRect(Math.round(px-b/2+0.5),zero,b,height);
+      const cw=Math.max(1,Math.min(Math.round(width*dpr),Math.floor(this.step*0.74*dpr)));
+      const cx=Math.round(px*dpr);
+      const y0=this.px(zero), y1=this.px(zero+height);
+      g.fillStyle=color;
+      g.fillRect((cx-Math.floor(cw/2))/dpr,Math.min(y0,y1),cw/dpr,Math.max(1/dpr,Math.abs(y1-y0)));
     };
     for (let i=first;i<=stop;i++) {
       const o=osc[i];

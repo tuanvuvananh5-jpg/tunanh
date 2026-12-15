@@ -418,8 +418,14 @@ $('#replay-range').onchange=e=>{
   const n=bundle.main.bars.length;
   if (v==='pick') return pickReplayBar();
   if (v==='practice6000') return loadPractice(true);
+  let len=Number(v);
+  if (v==='custom') {
+    const raw=prompt(`Nhập số nến muốn phát lại (tối đa ${n} nến đang tải):`,String(Math.min(500,n)));
+    if (!raw) return;
+    len=Math.max(1,Math.min(n,Math.floor(Number(raw)||0)));
+  }
   pause();
-  seek(v==='all'?1:Math.max(1,n-Number(v)));
+  seek(v==='all'?1:Math.max(1,n-len));
 };
 
 function crazii(time=tab==='inspect'?pinnedTime:null) {
@@ -454,7 +460,7 @@ async function openCalendar() {
 function openData() {
   show('Dữ liệu biểu đồ',`<p>${csv?`CSV · ${esc(csv.name)} · ${csv.bars.length} nến`:'Biquote · Giá giữa Bid và Ask. Báo giá cập nhật khoảng 5 giây một lần khi mở trang.'}</p>
     <div class="flex filter"><button class="outline" data-action="export" ${model?'':'disabled'}>${icon('file-down')} Xuất CSV</button>
-    <button class="outline" data-action="loadPractice">${icon('history')} Nạp 6.000 nến XAUUSD M5</button>
+    <button class="outline" data-action="loadPractice">${icon('history')} Nạp ~7.700 nến XAUUSD M5</button>
     ${csv?'<button class="outline" data-action="live">Về giá thị trường</button>':''}</div>
     <h3>Nhập CSV từ sàn</h3><form id="import"><input type="file" accept=".csv,.tsv,.txt" required aria-label="Chọn tệp CSV">
     <label class="field">Mã trong tệp<select name="symbol">${Object.keys(instruments).map(s=>`<option ${s===symbol?'selected':''}>${s}</option>`).join('')}</select></label>
@@ -583,6 +589,7 @@ const actions={
   levelAlert:()=>openAlerts(drawing.current?.points[0].v),
   unpin:()=>{pinnedTime=null;inspectIndex=null;drawPanel();},
   replay:()=>replay===null?startReplay():endReplay(),play,end:endReplay,
+  pickReplay:pickReplayBar,
   candleMenu,closeCandle:()=>{$('#candle-pop').hidden=true;},
   loadPractice:()=>loadPractice(true),
   simBuy:()=>simOpen(1),simSell:()=>simOpen(-1),simClose,

@@ -78,7 +78,7 @@ export const guide=`<article>
     <track kind="captions" src="TunAnh.vtt" srclang="vi" label="Tiếng Việt">
   </video>
   <div class="guide-actions"><button data-action="practice" class="primary">Thực hành trên biểu đồ</button>
-    <button data-action="loadPractice" class="outline">Nạp 6.000 nến M5 luyện tập</button>
+    <button data-action="loadPractice" class="outline">Nạp ~7.700 nến M5 luyện tập</button>
     <a href="TunAnh.mp4" download>Tải video MP4</a>
     <a href="huong-dan.html" target="_blank" rel="noopener">Mở bản có hình</a>
     <a href="Huong-dan-TUN-LAB.pdf" download>Tải PDF</a></div>
