@@ -74,21 +74,19 @@ export function values(form) {
 }
 
 export const guide=`<article>
-  <video class="lesson-video" controls playsinline preload="metadata" poster="TunAnh.jpg" aria-label="Hướng dẫn cách dùng Crazii với vàng XAUUSD khung 5 phút">
+  <video class="lesson-video" controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false" playsinline preload="metadata" poster="TunAnh.jpg" aria-label="Hướng dẫn cách dùng Crazii với vàng XAUUSD khung 5 phút">
     <track kind="captions" src="TunAnh.vtt" srclang="vi" label="Tiếng Việt">
   </video>
   <div class="guide-actions"><button data-action="practice" class="primary">Thực hành trên biểu đồ</button>
     <button data-action="loadPractice" class="outline">Nạp ~7.700 nến M5 luyện tập</button>
-    <a href="TunAnh.mp4" download>Tải video MP4</a>
     <a href="huong-dan-vao-lenh.html" target="_blank" rel="noopener">Hướng dẫn vào lệnh</a>
-    <a href="huong-dan.html" target="_blank" rel="noopener">Mở bản có hình</a>
-    <a href="Huong-dan-TUN-LAB.pdf" download>Tải PDF</a></div>
+    <a href="huong-dan.html" target="_blank" rel="noopener">Mở bản có hình</a></div>
   <p>Video hướng dẫn cách đọc và áp dụng hệ thống <b>Crazii</b> chuẩn (OP, MLP, màu nến vàng/đỏ, KSI, KCX, Diamond Line, Tam Điểm, Nhấn chìm, KTR và kỷ luật vào lệnh). TunAnh tính chỉ báo ước lượng từ dữ liệu giá nên có thể khác phần mềm Crazii gốc.</p>
   <h3>Quy trình 4 bước dùng Crazii hiệu quả</h3>
   <ol><li><b>Định hướng theo OP &amp; MLP:</b> Mở <b>1h</b> hoặc <b>15m</b> xem xu hướng lớn, sau đó đọc trên <b>5m</b>. Giá đóng trên <b>OP</b> chỉ ưu tiên tìm Mua (Buy), dưới OP chỉ ưu tiên tìm Bán (Sell). Nếu giá kẹt giữa OP và MLP, thị trường chưa đồng thuận hoàn toàn.</li>
     <li><b>Đọc màu nến (CCRY / CCYR) &amp; Diamond Line:</b> Nến <b>Vàng</b> thể hiện động lượng tăng, nến <b>Đỏ</b> thể hiện động lượng giảm. Chờ nến đóng mới xác nhận đổi màu (CCRY = Đỏ → Vàng, CCYR = Vàng → Đỏ) và kiểm tra giá giữ trên/dưới <b>Diamond Line</b>.</li>
     <li><b>Kiểm tra dòng tiền KSI &amp; tâm lý KCX:</b> <b>KSI</b> xanh ủng hộ phe mua, đỏ ủng hộ phe bán. <b>KCX</b> đo tâm lý nhỏ lẻ: chiều tăng cần KCX trống (Bullishness), chiều giảm cần KCX xanh dương (Bearishness) và chưa chạm ngưỡng <b>Xtreme (−300)</b> để tránh bán đáy.</li>
-    <li><b>Quản trị mục tiêu &amp; luyện tập phát lại:</b> Dùng các mốc <b>KTR (±1, ±2, ±3)</b>, <b>KCB</b>, <b>KCL</b> và <b>Pivot</b> làm vùng chốt lời / cản chú ý. Bấm <b>Phát lại</b> để chọn đoạn dài (150–1000+ nến hoặc nạp 6.000 nến M5 MT5), đổi màu nến ngay trên thanh phát lại và tập vào lệnh thử.</li></ol>
+    <li><b>Quản trị mục tiêu &amp; luyện tập phát lại:</b> Dùng các mốc <b>KTR (±1, ±2, ±3)</b>, <b>KCB</b>, <b>KCL</b> và <b>Pivot</b> làm vùng chốt lời / cản chú ý. Bấm <b>Phát lại</b> để chọn đoạn dài (100–5.000+ nến hoặc nạp ~7.700 nến M5 MT5), đổi màu nến ngay trên thanh phát lại và tập vào lệnh thử.</li></ol>
   <details><summary>Cách vẽ và sửa đường</summary>
     <p>Nhấn <kbd>D</kbd> mở bộ công cụ. Đường ngang, tia ngang và đường dọc cần một điểm. Đường xu hướng, Fibonacci và vùng giá cần hai điểm. Kênh song song cần hai điểm cùng biên và một điểm trên biên đối diện. Với vị thế mua hoặc bán, chọn lần lượt giá vào, SL và TP.</p>
     <p>Nhấn <kbd>M</kbd> để hút vào giá OHLC gần nhất. Chọn hình rồi kéo thân hoặc các nút tròn. Nhấp đúp để nhập giá, đổi màu, nhãn, kiểu nét và khung hiển thị. Nhấn <kbd>Delete</kbd> để xóa, <kbd>Ctrl+Z</kbd> để hoàn tác, <kbd>Ctrl+Y</kbd> để làm lại. Nhấn <kbd>Esc</kbd> để hủy thao tác.</p>

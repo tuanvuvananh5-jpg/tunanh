@@ -250,6 +250,7 @@ export class Chart {
       left+=g.measureText(label).width+16;
     }
     g.save(); g.beginPath(); g.rect(0,top-7,right,bottom-top+7); g.clip();
+    this.text('TunAnh · Crazii',14,bottom-18,'#d1d4dc14','left',15,700);
     if (cfg.gth && tf!=='1d') {
       for (const [from,to] of windows(cfg)) for (const [minutes,col] of [[from,'#32d4a0'],[to,'#ff6277']]) {
         const seconds=minutes*60-cfg.zone*3600;
